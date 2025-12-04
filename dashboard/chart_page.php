@@ -1,0 +1,44 @@
+<?php
+require_once __DIR__ . '/../vendor/autoload.php';
+
+use Dotenv\Dotenv;
+
+$dotenv = Dotenv::createImmutable(dirname(__DIR__));
+$dotenv->load();
+
+
+$baseUrl = $_ENV['BASE_URL'];
+
+session_start();
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <div class="d-flex vh-100">
+        <!-- Sidebar -->
+        <?php include_once './components/side_bar.php'; ?>
+
+        <div class="d-flex flex-column flex-grow-1">
+            <!-- Navbar  -->
+            <?php include_once './components/navbar.php'; ?>
+            <!-- Main content -->
+            <div class="flex-grow-1 p-4 text-center">
+                <h1>Chart Page</h1>
+                <?php include_once './components/chart.php'; ?>
+
+            </div>
+
+        </div>
+</body>
+
+</html>

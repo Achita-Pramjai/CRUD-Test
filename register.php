@@ -29,6 +29,13 @@ session_start();
     <div class="container">
         <div class="row d-flex align-items-center justify-content-center" style="height: 600px">
             <div class='col-sm-5 '>
+                <?php if (!empty($_SESSION['message'])): ?>
+                    <div class="alert alert-warning" role="alert">
+                        <?php echo $_SESSION['message']; ?>
+                        <button type="button" class=""></button>
+                        <?php unset($_SESSION['message']); ?>
+                    </div>
+                <?php endif; ?>
                 <h1 class="login-title">Register</h1>
                 <form action="<?php echo $baseUrl . '/actions/register_form.php'; ?>" method="POST">
                     <div class="mb-3">

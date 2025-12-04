@@ -33,22 +33,33 @@ if (!empty($email) && !empty($password)) {
             $_SESSION['username'] = $user['username'];
             $_SESSION['role'] = $user['role'];
 
-
-            // Redirect หลัง login สำเร็จ
-            header("Location: {$baseUrl}/index.php");
-            exit;
+            if ($user['role'] === 'admin') {
+                $_SESSION['message'] = 'เข้าสู่ระบบสำเร็จ';
+                $_SESSION['message_type'] = 'success';
+                header("Location: {$baseUrl}/dashboard/index.php");
+                exit;
+            } else {
+                $_SESSION['message'] = 'เข้าสู่ระบบสำเร็จ';
+                $_SESSION['message_type'] = 'success';
+                header("Location: {$baseUrl}/index.php");
+                exit;
+            }
         } else {
             $_SESSION['message'] = 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';
+            $_SESSION['message_type'] = 'error';
+
             header("Location: {$baseUrl}/login.php");
             exit;
         }
     } else {
         $_SESSION['message'] = 'ไม่พบชื่อผู้ใช้';
+        $_SESSION['message_type'] = 'error';
         header("Location: {$baseUrl}/login.php");
         exit;
     }
 } else {
     $_SESSION['message'] = 'กรุณากรอกข้อมูลให้ครบถ้วน';
+    $_SESSION['message_type'] = 'error';
     header("Location: {$baseUrl}/login.php");
     exit;
 }
